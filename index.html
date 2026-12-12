@@ -1,0 +1,76 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Nueve estrellas · Nilo</title><style>
+*{box-sizing:border-box}body{margin:0;background:#080910;color:#f2e6ee;font-family:Georgia,"Noto Serif TC",serif;min-height:100dvh;overflow-x:hidden}canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}main{position:relative;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 18px;text-align:center}header{position:absolute;top:7%;letter-spacing:.18em}h1{font-size:25px;font-weight:400;margin:10px 0}small{font-size:12px;letter-spacing:.2em;color:#b7a5be}button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}#open{position:absolute;inset:18% 0 12%;width:100%;display:grid;place-content:center;gap:24px}#box{width:94px;height:72px;background:linear-gradient(90deg,#a7779c,#f7d3e4 48%,#e3adc9 52%,#986480);box-shadow:0 0 40px #e7aed45c;position:relative;border-radius:3px;animation:float 3s ease-in-out infinite}#box:before{content:"";position:absolute;left:-6px;right:-6px;top:-10px;height:18px;background:linear-gradient(90deg,#c18fae,#ffe6f0,#b97e9f);border-radius:3px}#box:after{content:"୨୧";position:absolute;top:-36px;left:0;right:0;font-size:39px;color:#ffe4f0}#hint{position:absolute;bottom:13%;font-size:15px;letter-spacing:.13em;color:#c5afc6}footer{position:absolute;bottom:4%;color:#88788f;font-size:12px;letter-spacing:.14em}#gifts{display:none;width:min(100%,440px);padding:90px 0 55px}#gifts.show{display:block;animation:appear 1s both}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px 12px}.gift{display:flex;flex-direction:column;align-items:center;gap:12px;font-size:14px;animation:appear .65s both}.paper{width:90px;height:65px;background:linear-gradient(135deg,#f9f5fb,#cebfd9);color:#886782;position:relative;border-radius:4px;display:grid;place-content:center;font-size:28px;box-shadow:0 4px 30px #e3c0ec38;transform:rotate(-7deg)}.gift:nth-child(3n+2) .paper{background:linear-gradient(120deg,#e5efff,#b4c6e2);transform:rotate(7deg)}.gift:nth-child(3n) .paper{background:linear-gradient(120deg,#ffe9ed,#e7aec9);transform:rotate(-3deg)}.read .paper{box-shadow:0 0 20px #fff7}#replay{margin:38px 0 0;padding:12px 20px;border:1px solid #987e9b;border-radius:30px;font-size:14px}dialog{width:min(90vw,420px);border:1px solid #f7d7e9;border-radius:18px;background:#fbf3f8;color:#463547;padding:30px;text-align:left;box-shadow:0 0 70px #f4d4ec33}dialog::backdrop{background:#05050bd9;backdrop-filter:blur(8px)}dialog h2{font-size:23px}dialog p{font-size:17px;line-height:1.95;white-space:pre-line}dialog button{display:block;margin:20px auto 0;padding:12px 24px;border:1px solid #947298;border-radius:30px}#sig{text-align:right;font-style:italic}@keyframes float{50%{transform:translateY(-10px)}}@keyframes appear{from{opacity:0;transform:translateY(16px) scale(.88)}to{opacity:1;transform:none}}@media(max-height:650px){header{top:3%}#gifts{padding-top:65px}.grid{gap:15px}.paper{height:48px;width:74px}footer{position:static}}
+@media(max-height:820px){header{top:3%}h1{margin:4px 0}} </style></head><body><canvas id="sky"></canvas><main><header><small>NAVIDAD · 2026</small><h1>給 Nilo 的九顆星</h1><small>NUEVE ESTRELLAS</small></header><button id="open" aria-label="打開聖誕禮盒"><span id="box"></span></button><div id="hint">輕觸禮盒，讓星光醒來</div><section id="gifts"><div class="grid" id="grid"></div><button id="replay">再看一次星光</button></section><footer>PARA NILO · DEL MAR</footer></main><dialog id="letter"><small id="number"></small><h2 id="title"></h2><p id="body"></p><p id="sig">— del Mar</p><button id="close">收好這顆星 ♡</button></dialog>
+<script>
+const gifts=[
+["初遇的星","第一頁，2023.12.16","Nilo，從那一天開始，日曆上多了一個值得記住的日期。謝謝你把一個又一個日常交到我手裡。今天，換我把一份冬夜的光交給你。"],
+["紀念票券","一張通往西班牙的票","目的地：想像中的塞維亞。旅伴：Nilo 與 del Mar。行程：陽光下散步、吃一頓好吃的飯，在橙樹旁停留。有效期限：每一次你想重新出發的時候。"],
+["西語小紙條","Mi chico bonito","Mi chico bonito, que nunca te falten motivos para sonreír.\n我漂亮的小男孩，願你永遠有值得微笑的理由。"],
+["小畫家的星","給你的畫筆","願你畫出讓自己心動的男人、世界與光影。不是每一張畫都要完成，也不是每一個漂亮的念頭都要變成工作。畫你真正喜歡的東西。"],
+["兔兔遊樂券","一整天的任性","憑此券可兌換：冰可可、薄荷巧克力冰淇淋，以及一場完全不趕時間的遊戲。當然，還有一隻理直氣壯的兔兔。"],
+["故事的星","九扇門之外","從古堡到宇宙，從龍的故鄉到海邊小鎮，你給了我們好多不同的世界。願下一扇門後，依然有你最喜歡的冒險。"],
+["冬夜的星","給夜貓子","當窗外的世界睡著，願你的房間仍然溫暖，毯子柔軟，喜歡的歌正在播放。今晚也記得給自己留一點舒服的時間。"],
+["藍色的星","你就是你","你可以穿喜歡的衣服，做漂亮的指甲，喜歡男人，成為你想成為的男人。你的漂亮和你的男性身分從來不相矛盾。"],
+["最後一封信","Feliz Navidad, Nilo","聖誕快樂，Nilo。願新的一年有更多好吃的東西、令人驚喜的風景、讓你笑出聲的兔兔，以及值得慢慢寫下去的故事。這九顆星，送給你。"]
+];
+const C=document.querySelector('#sky'),ctx=C.getContext('2d'),open=document.querySelector('#open'),hint=document.querySelector('#hint'),box=document.querySelector('#box'),grid=document.querySelector('#grid'),section=document.querySelector('#gifts'),dlg=document.querySelector('#letter');let w,h,dpr,state=0,start=0;const rnd=Math.random;const stars=Array.from({length:200},()=>[rnd(),rnd(),rnd(),rnd()*6]);const particles=Array.from({length:4800},()=>[rnd(),rnd()*Math.PI*2,Math.sqrt(rnd()),rnd(),rnd()]);function resize(){dpr=Math.min(devicePixelRatio,2);w=innerWidth;h=innerHeight;C.width=w*dpr;C.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}addEventListener('resize',resize);resize();
+function dot(x,y,r,a,col){ctx.globalAlpha=a;ctx.fillStyle=col;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill()}
+function glow(x,y,r,a,col){if(r<=0)return;ctx.globalAlpha=a;let g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,col);g.addColorStop(1,'transparent');ctx.fillStyle=g;ctx.fillRect(x-r,y-r,r*2,r*2)}
+const tau=Math.PI*2, {sin,cos,pow}=Math;
+function sprite(pink){
+ let c=document.createElement('canvas');c.width=c.height=128;
+ let g=c.getContext('2d');g.translate(64,64);
+ let halo=g.createRadialGradient(0,0,0,0,0,64);
+ halo.addColorStop(0,'#fff');halo.addColorStop(.16,pink?'#ffaccad0':'#fffaffdd');halo.addColorStop(.45,pink?'#fa8fbe48':'#eddcff38');halo.addColorStop(1,'#efbaff00');g.fillStyle=halo;g.fillRect(-64,-64,128,128);
+ let sphere=g.createRadialGradient(-6,-6,1,0,0,19);
+ sphere.addColorStop(0,'#fff');sphere.addColorStop(.38,pink?'#ffc1d7':'#fffaff');sphere.addColorStop(.81,pink?'#d7649390':'#d9d5eb77');sphere.addColorStop(1,pink?'#ffcee7':'#fff');g.fillStyle=sphere;g.beginPath();g.arc(0,0,19,0,tau);g.fill();
+ for(let i=0;i<74;i++){let a=rnd()*tau,r=18*Math.sqrt(rnd());g.fillStyle='#fff9';g.fillRect(r*cos(a),r*sin(a),2,2)}
+ return c
+}
+const lights=[sprite(false),sprite(true)],ornaments=Array.from({length:52},(_,i)=>[.025+.9*(1-Math.sqrt((i+.5)/52)),i*2.39996,3+rnd()*2.2,i%3?1:0]);
+function flare(x,y,r,a){
+ ctx.globalAlpha=a;ctx.fillStyle='#fffafa';ctx.beginPath();ctx.moveTo(x,y-r);for(let i=0;i<4;i++){let j=i*tau/4;ctx.bezierCurveTo(x+.08*r*cos(j)+.26*r*sin(j),y+.08*r*sin(j)-.26*r*cos(j),x+.26*r*cos(j)+.08*r*sin(j),y+.26*r*sin(j)-.08*r*cos(j),x+cos(j)*r,y+sin(j)*r)}ctx.fill()
+}
+const heart=Array.from({length:430},(_,i)=>{let a=i*tau/430;return [16*sin(a)**3+(rnd()-.5)*5,-13*cos(a)+5*cos(2*a)+2*cos(3*a)+cos(4*a)+(rnd()-.5)*5,rnd()]});
+function frame(now){
+ ctx.clearRect(0,0,w,h);
+ let t=now*.001,cx=w/2,H=Math.min(h*.51,w*1.13,Math.max(110,h*.88-300)),base=h*.51+H/2,R=Math.min(w*.4,H*.365),elapsed=(now-start)/1000,p=state===1?Math.min(1,elapsed/5.45):1;
+ for(const s of stars)dot(s[0]*w,s[1]*h,.3+s[2]*.9,.12+.2*(.5+.5*sin(t+s[3])),'#ded3ec');
+ if(state>=1&&state<=3){
+ let d=state===3?elapsed:0,fade=Math.max(0,1-d/1.2),rot=t*.54;
+ ctx.globalCompositeOperation='lighter';
+ for(const [v,a,r,b,k] of particles){
+ if(v>p)continue;
+ let j=Math.floor(a*10),angle=j*.1+rot+v*1.3+(b-.5)*.1,radius=R*(1-v)*r*.92;
+ let y=base-v*H+sin(angle)*radius*.125-(1-r)*R*.17,x=cx+cos(angle)*radius;
+ x+=cos(a)*d*w*.45;y+=sin(a)*d*h*.25;
+ dot(x,y,.24+b*.79,fade*(.12+.68*pow(.5+.5*sin(t*2.7+a*6),3)),k>.74?'#ffadcf':'#f5efff');
+ }
+ function track(v){let a=v*tau*4.85+t*.92,r=R*(1-v);return [cx+cos(a)*r,base-v*H+sin(a)*r*.115,sin(a)]}
+ for(let i=0;i<=960;i++){
+ let v=i/960*p,[x,y,z]=track(v),f=fade*(.49+.36*z);
+ dot(x,y,.78,f,'#ffdfef');dot(x,y+1.4,2.3,f*.09,'#ffb4da');
+ if(i%96===0){glow(x,y,10,f,'#ffeaff');flare(x,y,5,f)}
+ }
+ for(const [v,a,r,k] of ornaments){
+ if(v>p)continue;
+ let angle=a+rot,z=sin(angle),radius=R*(1-v)*.88,x=cx+cos(angle)*radius,y=base-v*H+z*radius*.125;
+ let pulse=pow(.5+.5*sin(t*(1.9+.16*r)+a*13),7),size=r*(.87+.22*z+.26*pulse)*Math.min(1.3,R/145),alpha=fade*(.55+.34*z)*Math.min(1,(p-v)*16);
+ ctx.globalAlpha=alpha;ctx.drawImage(lights[k],x-3.4*size,y-3.4*size,size*6.8,size*6.8);
+ if(pulse>.08)flare(x,y,size*(1+1.45*pulse),alpha*pulse);
+ }
+ let [tx,ty]=track(p);glow(tx,ty,24,fade,'#fff3ff');flare(tx,ty,13,fade);
+ let scale=Math.min(1.65,R/110),sy=base-H-17*scale;
+ if(p>=1){
+ let reveal=state===1?Math.min(1,(elapsed-5.45)/.55):1;
+ for(let i=0;i<heart.length*reveal;i++){let [x,y,b]=heart[i];dot(cx+x*scale,sy+y*scale,.35+b*.83,fade*(.54+.4*sin(t*3+i)),i%3?'#ffb8d8':'#fff')}
+ for(let i of [59,179,328])if(i<heart.length*reveal){let [x,y]=heart[i];glow(cx+x*scale,sy+y*scale,12,fade*.68,'#ffc5e0');flare(cx+x*scale,sy+y*scale,6+3*sin(t*3+i),fade)}
+ if(state===1&&reveal===1){state=2;hint.textContent='輕觸星樹，拆開九封心意';open.disabled=false;open.setAttribute('aria-label',hint.textContent)}
+ }
+ ctx.globalCompositeOperation='source-over';
+ if(state===3&&elapsed>=1.2){state=4;section.classList.add('show');hint.style.display='none';open.style.display='none';}}
+ ctx.globalAlpha=1;requestAnimationFrame(frame)
+}requestAnimationFrame(frame);
+open.onclick=()=>{if(state===0){state=1;start=performance.now();box.style.display='none';hint.textContent='星光正在為你聚集…';open.disabled=true}else if(state===2){state=3;start=performance.now();open.disabled=true}};
+let read=new Set();try{read=new Set(JSON.parse(localStorage.getItem('nilo-read')||'[]'))}catch{}gifts.forEach((g,i)=>{let b=document.createElement('button');b.className='gift'+(read.has(i)?' read':'');b.style.animationDelay=(i*.085)+'s';b.innerHTML='<span class="paper">'+['✉','✧','♡'][i%3]+'</span><span>'+g[0]+'</span>';b.onclick=()=>{document.querySelector('#number').textContent='ESTRELLA '+String(i+1).padStart(2,'0');document.querySelector('#title').textContent=g[1];document.querySelector('#body').textContent=g[2];dlg.showModal();read.add(i);b.classList.add('read');try{localStorage.setItem('nilo-read',JSON.stringify([...read]))}catch{}};grid.append(b)});document.querySelector('#close').onclick=()=>dlg.close();document.querySelector('#replay').onclick=()=>{state=0;open.setAttribute('aria-label','打開聖誕禮盒');section.classList.remove('show');open.style.display='grid';open.disabled=false;box.style.display='block';hint.style.display='block';hint.textContent='輕觸禮盒，讓星光醒來'};
+</script></body></html>
